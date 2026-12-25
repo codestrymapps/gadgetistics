@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apple&#x27;s iOS 27.3.1 Closed a No-Tap AirDrop Hole, Researchers Say · Gadgetistics</title><meta name="description" content="Security firm Calif says a certificate flaw fixed in iOS 27.3.1 let a nearby attacker open a PDF on an iPhone over AirDrop without the owner tapping anything."><link rel="canonical" href="https://codestrymapps.github.io/gadgetistics/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.html"><meta property="og:site_name" content="Gadgetistics"><meta property="og:type" content="article"><meta property="og:url" content="https://codestrymapps.github.io/gadgetistics/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://codestrymapps.github.io/gadgetistics/images/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.jpg?v=00c6cc80"><meta name="twitter:image" content="https://codestrymapps.github.io/gadgetistics/images/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.jpg?v=00c6cc80"><meta property="og:title" content="Apple&#x27;s iOS 27.3.1 Closed a No-Tap AirDrop Hole, Researchers Say · Gadgetistics"><meta property="og:description" content="Security firm Calif says a certificate flaw fixed in iOS 27.3.1 let a nearby attacker open a PDF on an iPhone over AirDrop without the owner tapping anything."><link rel="alternate" type="application/rss+xml" title="Gadgetistics" href="feed.xml"><link rel="icon" href="data:image/svg+xml,<svg width=%2226%22 height=%2226%22 viewBox=%220 0 26 26%22 aria-hidden=%22true%22><path d=%22M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11%22 fill=%22none%22 stroke=%22%232b7fff%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/></svg>"><style>
+:root { --ink:#0d1117; --fg:#11151c; --muted:#5d6472; --bg:#ffffff; --soft:#f3f5f8; --line:#e4e7ec;
+        --accent:#2b7fff; --accent2:#00b4ff; --radius:14px; }
+@media (prefers-color-scheme: dark) { :root { --fg:#eef1f6; --muted:#9aa3b2; --bg:#0d1117; --soft:#161b23; --line:#262d38; } }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+a { color:inherit; text-decoration:none; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+h1, h2, h3 { letter-spacing:-.02em; }
+
+/* Header */
+.masthead { background:var(--bg); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10;
+            backdrop-filter:saturate(1.4) blur(10px); background:color-mix(in srgb, var(--bg) 88%, transparent); }
+.masthead .wrap { display:flex; align-items:center; gap:28px; height:62px; }
+.brand { display:flex; align-items:center; gap:9px; font-weight:900; font-size:20px; letter-spacing:-.02em; }
+.brand .amp { color:var(--accent); }
+.masthead nav { display:flex; gap:20px; flex:1; overflow-x:auto; scrollbar-width:none; }
+.top > *, .cols > *, .art-grid > *, .seconds > *, .row > * { min-width:0; }
+body { overflow-x:hidden; }
+.masthead nav { min-width:0; }
+.masthead nav a { color:var(--muted); font-size:14px; font-weight:600; white-space:nowrap; }
+.masthead nav a:hover { color:var(--fg); }
+.btn-yt { display:inline-flex; align-items:center; gap:7px; background:var(--accent); color:#fff; font-weight:700;
+          font-size:14px; padding:8px 14px; border-radius:999px; white-space:nowrap; }
+.btn-yt:hover { filter:brightness(1.08); }
+.dateline { display:flex; justify-content:space-between; gap:16px; font-size:13px; color:var(--muted);
+            padding:14px 24px; border-bottom:1px solid var(--line); }
+.dateline strong { color:var(--fg); }
+
+/* Photos: people and scenes fill the box; product cut-outs are shown whole on a soft background */
+.ph { position:relative; overflow:hidden; background:var(--soft); border-radius:var(--radius); }
+.ph img, .ph svg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; display:block; }
+.ph.cut { background:radial-gradient(circle at 50% 45%, #ffffff, #eef1f5 75%); }
+.ph.cut img { object-fit:contain; padding:6%; mix-blend-mode:multiply; }
+@media (prefers-color-scheme: dark) { .ph.cut { background:radial-gradient(circle at 50% 45%, #ffffff, #dfe4ea 80%); } }
+.label { display:inline-flex; gap:8px; align-items:center; font-size:12px; font-weight:800; letter-spacing:.08em;
+         text-transform:uppercase; color:var(--accent); }
+.label .dot { color:var(--muted); font-weight:500; letter-spacing:0; text-transform:none; }
+.section-title { font-size:13px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin:0 0 14px;
+                 padding-bottom:10px; border-bottom:3px solid var(--fg); }
+
+/* Front page */
+.top { display:grid; grid-template-columns:1.7fr 1fr; gap:28px; padding-top:28px; padding-bottom:12px; }
+.lead .ph { aspect-ratio:16/10; }
+.lead h2 { font-size:clamp(28px, 3.4vw, 42px); line-height:1.08; margin:14px 0 8px; }
+.lead p { color:var(--muted); font-size:18px; margin:0; }
+.seconds { display:flex; flex-direction:column; gap:24px; }
+.second .ph { aspect-ratio:16/9; }
+.second h3 { font-size:21px; line-height:1.2; margin:10px 0 0; }
+.lead:hover h2, .second:hover h3, .row:hover h3, .card:hover h3 { color:var(--accent); }
+.cols { display:grid; grid-template-columns:1fr 340px; gap:44px; padding-top:30px; }
+.row { display:grid; grid-template-columns:200px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line); }
+.row .ph { aspect-ratio:4/3; }
+.row h3 { font-size:20px; line-height:1.22; margin:6px 0 6px; }
+.row p { color:var(--muted); margin:0; font-size:15px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+aside .box { background:var(--soft); border-radius:var(--radius); padding:20px 22px; margin-bottom:22px; }
+.mw { list-style:none; margin:0; padding:0; counter-reset:mw; }
+.mw li { counter-increment:mw; display:grid; grid-template-columns:34px 1fr; gap:6px; padding:11px 0; border-bottom:1px solid var(--line); }
+.mw li:last-child { border-bottom:0; }
+.mw li::before { content:counter(mw); font-size:26px; font-weight:900; color:var(--accent); line-height:1; }
+.mw a { font-weight:700; line-height:1.3; font-size:15px; }
+.mw a:hover { color:var(--accent); }
+.mw small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+.follow p { margin:0 0 12px; color:var(--muted); font-size:15px; }
+.social { display:flex; flex-wrap:wrap; gap:8px; }
+.social a { background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:14px; font-weight:700; }
+.social a:hover { border-color:var(--accent); color:var(--accent); }
+.chips a { display:inline-block; font-size:13px; font-weight:700; padding:5px 11px; border-radius:999px; margin:0 6px 8px 0;
+           background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--accent); }
+
+/* Article */
+.art-head { max-width:860px; margin:0 auto; padding:40px 24px 22px; }
+.art-head h1 { font-size:clamp(30px, 4.4vw, 52px); line-height:1.06; margin:12px 0 14px; }
+.art-head .dek { font-size:20px; line-height:1.5; color:var(--muted); margin:0; }
+.art-photo { max-width:1000px; margin:6px auto 0; padding:0 24px; }
+.art-photo .ph { aspect-ratio:16/9; }
+.art-photo figcaption { font-size:12px; color:var(--muted); margin-top:8px; text-align:right; }
+.art-photo figcaption a:hover { text-decoration:underline; }
+.art-grid { display:grid; grid-template-columns:minmax(0, 700px) 300px; gap:56px; justify-content:center; padding-top:30px; }
+.article { font:19px/1.75 Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+.article h2 { font:800 26px/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif; margin:2.2rem 0 .6rem; letter-spacing:-.015em; }
+.article h3 { font:700 20px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; margin:1.8rem 0 .5rem; }
+.article a { color:var(--accent); }
+.article blockquote { margin:1.6rem 0; padding:.2rem 0 .2rem 1.2rem; border-left:4px solid var(--accent); font-style:italic; color:var(--muted); }
+.keys { font:16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; background:var(--soft); border-radius:var(--radius);
+        padding:20px 24px; margin:0 0 18px; border-left:5px solid var(--accent); }
+.keys strong.t, .care strong.t { display:block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
+.keys ul { margin:0; padding-left:1.1rem; } .keys li { margin:.3rem 0; }
+.care { font:16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; border:2px solid var(--accent); border-radius:var(--radius);
+        padding:16px 22px; margin:0 0 30px; }
+.care strong.t { color:var(--accent); }
+.watch { position:sticky; top:84px; align-self:start; }
+.watch .t { font-size:12px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
+.short { position:relative; aspect-ratio:9/16; border-radius:var(--radius); overflow:hidden; background:#000; }
+.short iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.watch .social { margin-top:14px; }
+.shop { background:var(--soft); border-radius:var(--radius); padding:18px 22px; margin:30px 0 0; font:15px/1.6 system-ui, sans-serif; }
+.shop .chip { display:inline-block; margin:8px 8px 0 0; padding:6px 12px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; }
+.tags-row { margin:26px 0 0; font:14px system-ui, sans-serif; }
+.related { padding-top:50px; }
+.cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+.card .ph { aspect-ratio:16/10; }
+.card h3 { font-size:18px; line-height:1.25; margin:10px 0 0; }
+.topic-head { padding:36px 24px 6px; }
+.topic-head h1 { font-size:44px; margin:6px 0 0; }
+
+/* Footer */
+footer { background:var(--ink); color:#9aa3b2; margin-top:70px; font-size:14px; }
+footer .wrap { padding:36px 24px 46px; display:flex; flex-wrap:wrap; gap:16px 40px; justify-content:space-between; }
+footer strong { color:#fff; font-size:18px; }
+footer a { color:#c9ced8; }
+.about { max-width:720px; margin:0 auto; padding:40px 24px; font-size:18px; }
+.about h1 { font-size:40px; margin:0 0 1rem; }
+
+@media (max-width:900px) {
+  .top, .cols, .art-grid { grid-template-columns:1fr; }
+  .watch { position:static; max-width:320px; }
+  .cards { grid-template-columns:1fr 1fr; }
+  .masthead .btn-yt span { display:none; }
+}
+@media (max-width:560px) {
+  .row { grid-template-columns:120px 1fr; gap:14px; } .row p { display:none; } .row h3 { font-size:17px; }
+  .cards { grid-template-columns:1fr; }
+  .dateline span:last-child { display:none; }
+}
+</style></head><body><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11" fill="none" stroke="#2b7fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="amp">Gadgetistics</span></a><nav><a href="index.html">Latest</a><a href="topic-apple.html">Apple</a><a href="topic-samsung.html">Samsung</a><a href="topic-google.html">Google</a></nav><a class="btn-yt" href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h11A2.5 2.5 0 0 1 16 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 9.5Z" fill="#fff"/><path d="M6.4 3.4 10.6 6 6.4 8.6Z" fill="currentColor"/></svg><span>Watch</span></a></div></header><header class="art-head"><a class="label" href="topic-apple.html">Apple</a> <span class="label"><span class="dot">25/12/2026 · 4 min read</span></span><h1>Apple's iOS 27.3.1 Closed a No-Tap AirDrop Hole, Researchers Say</h1><p class="dek">Security firm Calif says a certificate flaw fixed in iOS 27.3.1 let a nearby attacker open a PDF on an iPhone over AirDrop without the owner tapping anything.</p></header><figure class="art-photo"><div class="ph "><img src="images/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.jpg?v=00c6cc80" alt="Smartphone" loading="lazy"></div><figcaption><a href="https://commons.wikimedia.org/wiki/File:Wikipedia_homepage_on_a_large_Android_phone,_2015-04-16.jpg" target="_blank" rel="noopener">Photo: Sage Ross / Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure><div class="wrap art-grid"><div><article class="article"><div class="keys"><strong class="t">Key points</strong><ul><li>Calif says a nearby attacker could get a PDF opened on an iPhone over AirDrop with no tap.</li><li>The attacker needed certain account records, which Calif says a saved contact could collect silently.</li><li>Update to iOS 27.3.1. On devices that can't update, set AirDrop to Receiving Off.</li></ul></div><div class="care"><strong class="t">Should you care?</strong>Yes, if you use an iPhone or iPad with AirDrop on: update every device on your Apple Account, and decline AirDrop files you weren't expecting.</div><p>The iPhone update Apple released on December 21 fixed more than its short security notes suggest. Security firm Calif published research on December 24 saying one of the patched flaws could be used to get a file accepted and opened on a nearby iPhone over AirDrop, with no tap from the owner.</p>
+<p>The fix is already out. If you have installed iOS 27.3.1, this particular route is closed, according to Calif. If you haven't, this is a good reason to do it today.</p>
+<h2>What the researchers found</h2>
+<p>Normally, when someone who is not you sends a file over AirDrop, your iPhone asks whether to accept it. Files sent between devices on your own Apple Account are accepted automatically.</p>
+<p>Calif researcher Stefan Esser says the flaw let an attacker pretend to be one of your own devices. The problem sat in how Apple's version of an encryption library, BoringSSL, handled a damaged security certificate. Instead of rejecting the connection, it skipped the bad certificate and treated the next one, a genuine certificate belonging to the victim, as the sender's identity. The phone then thought the file came from its owner.</p>
+<p>Calif says it demonstrated this against an iPhone 18 Pro running iOS 27.3, and also tested an iPhone 15 Pro on iOS 27.2.1. AirDrop was set to Contacts Only. A PDF arrived and opened without anyone touching the phone. In Calif's words, the bug "can also be abused for 0-click attacks via AirDrop."</p>
+<h2>The important limits</h2>
+<p>This was not something any stranger on a train could do with this bug alone. According to Calif, the attacker had to be physically nearby, AirDrop had to be on, and the attacker needed two records tied to the victim's Apple Account: a certificate and an Apple-signed validation record.</p>
+<p>The catch is how those could be obtained. Calif says someone saved in your contacts could collect both during AirDrop's discovery step, with nothing shown on your screen. Records taken from another device on your Apple Account would also work. A stranger who is not in your contacts could not get them this way.</p>
+<h2>What Apple's notes say</h2>
+<p>Apple's security page for iOS 27.3.1 lists the fix under "boringssl" as CVE-2026-114015. It describes a certificate validation issue that could let an attacker in a privileged network position intercept traffic. It does not mention AirDrop. Apple credits Substrate for the report, along with later reports from researchers including people at OpenAI Codex Security and Anthropic Research.</p>
+<p>We covered iOS 27.3.1 on December 22, mainly for a different flaw in MobileBackup that Apple says may have been exploited. That is a separate bug. Calif does not claim the AirDrop technique has been used in real attacks, and we found no report that it has.</p>
+<h2>Who is covered by the update</h2>
+<p>Apple lists iOS 27.3.1 for iPhone 11 and later. Its iPad list covers recent iPad Pro, iPad Air, iPad and iPad mini models. Apple also released iOS 18.7.13 the same day for the iPhone XS, XS Max and XR, and newer updates for some older iPads, so check Software Update even on an old device.</p>
+<h2>What the patch doesn't solve</h2>
+<p>Calif says the update does not end every concern.</p>
+<p>First, the private key AirDrop uses is stored in a way that software on a compromised device can read. Calif says that with a key taken from a device on the same account, it could still get a PDF accepted and opened on a phone running 27.3.1.</p>
+<p>Second, the firm says it has found another, unrelated bug that may still allow no-tap delivery on 27.3.1, without needing to be in the victim's contacts. It says it is reporting this to Apple and will publish details after a fix. Calif also says the PDF can be the first step in a deeper attack. None of these further claims has been independently verified, and Apple has not commented on them in anything we read.</p>
+<h2>What to do now</h2>
+<ul>
+<li><strong>Update every device</strong> signed in to your Apple Account. Open Settings, tap General, then Software Update. Calif's advice covers all of them because records from one device can be used against another.</li>
+<li><strong>Turn AirDrop off where you can't update.</strong> Calif advises setting AirDrop to Receiving Off on those devices. You can reach AirDrop's options by touching and holding the connectivity controls in Control Center and tapping AirDrop.</li>
+<li><strong>Decline unexpected files</strong>, even if the sender's name looks familiar.</li>
+<li><strong>Consider Lockdown Mode</strong> if your work puts you at higher risk. Calif says it forced a prompt in testing, although the forged identity still appeared.</li>
+</ul>
+<p>If you rarely use AirDrop, leaving it on Receiving Off until you need it is a simple extra precaution. You can switch it on for a transfer and off again afterwards.</p>
+<h2>What to watch next</h2>
+<p>Watch for another iOS update and for Calif's follow-up on the second bug. Until then, the claim that a further no-tap route exists rests on the company's word. It is also worth seeing whether Apple changes its advisory to mention AirDrop.</p>
+<h2>Sources</h2>
+<ul>
+<li>Calif: AirDrop research — <a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">https://calif.io/research/airdrop</a></li>
+<li>Apple Support: About the security content of iOS 27.3.1 and iPadOS 27.3.1 — <a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener">https://support.apple.com/en-us/150281</a></li>
+<li>Apple Support: How to use AirDrop on iPhone and iPad — <a href="https://support.apple.com/en-us/119857" target="_blank" rel="noopener">https://support.apple.com/en-us/119857</a></li>
+<li>Unbiased Headlines — <a href="https://unbiasedheadlines.com/article/apples-ios-2731-fixes-certificate-flaw-that-calif-says-let-attackers-push" target="_blank" rel="noopener">https://unbiasedheadlines.com/article/apples-ios-2731-fixes-certificate-flaw-that-calif-says-let-attackers-push</a></li>
+</ul></article><div class="tags-row chips"><a href="topic-apple.html">Apple</a><a>iPhone</a><a>AirDrop</a><a>iOS 27.3.1</a><a>security</a></div></div></div><section class="wrap related"><div class="section-title">Related stories</div><div class="cards"><a class="card" href="2026-12-22-ios-27-3-1-exploited-flaw-patch.html"><div class="ph "><img src="images/2026-12-22-ios-27-3-1-exploited-flaw-patch.jpg" alt="iPhone 17" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">22/12/2026 · 4 min read</span></span></div><h3>Apple's iOS 27.3.1 Patches an iPhone Flaw That May Have Been Used in Targeted Attacks</h3></a><a class="card" href="2026-12-25-iphone-20-pro-quad-curved-glass-leak.html"><div class="ph "><img src="images/2026-12-25-iphone-20-pro-quad-curved-glass-leak.jpg?v=55644f69" alt="IPhone 18 Pro" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">25/12/2026 · 4 min read</span></span></div><h3>iPhone 20 Pro Glass Leak Shows Curves on All Four Edges</h3></a><a class="card" href="2026-12-20-apple-japan-rival-watch-replies.html"><div class="ph "><img src="images/2026-12-20-apple-japan-rival-watch-replies.jpg?v=eeac7872" alt="iPhone" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">20/12/2026 · 4 min read</span></span></div><h3>Apple Plans to Let Garmin, Samsung and Other Watches Reply to iPhone Messages, Starting in Japan</h3></a></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Apple's iOS 27.3.1 Closed a No-Tap AirDrop Hole, Researchers Say", "description": "Security firm Calif says a certificate flaw fixed in iOS 27.3.1 let a nearby attacker open a PDF on an iPhone over AirDrop without the owner tapping anything.", "datePublished": "2026-12-25T08:00:00+00:00", "dateModified": "2026-12-25T08:00:00+00:00", "mainEntityOfPage": "https://codestrymapps.github.io/gadgetistics/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.html", "author": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "publisher": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "image": ["https://codestrymapps.github.io/gadgetistics/images/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.jpg"]}</script><footer><div class="wrap"><div><strong>Gadgetistics</strong><br>The day&#x27;s biggest gadget news, in under a minute.</div><div>Articles are written with the help of AI. Sources are listed under each one.<br><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="feed.xml">RSS</a></div></div></footer></body></html>
