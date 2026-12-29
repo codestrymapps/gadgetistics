@@ -41,27 +41,30 @@ body { overflow-x:hidden; }
                  padding-bottom:10px; border-bottom:3px solid var(--fg); }
 
 /* Front page */
-.top { display:grid; grid-template-columns:1.7fr 1fr; gap:28px; padding-top:28px; padding-bottom:12px; }
-.lead .ph { aspect-ratio:16/10; }
-.lead h2 { font-size:clamp(28px, 3.4vw, 42px); line-height:1.08; margin:14px 0 8px; }
-.lead p { color:var(--muted); font-size:18px; margin:0; }
-.seconds { display:flex; flex-direction:column; gap:24px; }
+.top { display:grid; grid-template-columns:1.7fr 1fr; gap:32px; padding-top:24px; padding-bottom:0; align-items:start; }
+.lead .ph { aspect-ratio:3/2; }
+.lead h2 { font-size:clamp(28px, 3.2vw, 38px); line-height:1.1; margin:14px 0 8px; }
+.lead p { color:var(--muted); font-size:17px; line-height:1.5; margin:0; }
+.seconds { display:flex; flex-direction:column; gap:22px; }
 .second .ph { aspect-ratio:16/9; }
-.second h3 { font-size:21px; line-height:1.2; margin:10px 0 0; }
+.second h3 { font-size:19px; line-height:1.25; margin:6px 0 0; }
 .lead:hover h2, .second:hover h3, .row:hover h3, .card:hover h3 { color:var(--accent); }
-.cols { display:grid; grid-template-columns:1fr 340px; gap:44px; padding-top:30px; }
-.row { display:grid; grid-template-columns:200px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line); }
+.cols { display:grid; grid-template-columns:1fr 320px; gap:40px; padding-top:36px; align-items:start; }
+.row { display:grid; grid-template-columns:180px 1fr; gap:20px; align-items:start; padding:16px 0; border-bottom:1px solid var(--line); }
+.row:last-of-type { border-bottom:0; }
 .row .ph { aspect-ratio:4/3; }
-.buyline { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; font:600 14px/1.2 system-ui, sans-serif; }
-.buyline a { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; background:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); transition:transform .15s, box-shadow .15s, filter .15s; }
-.buyline a:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.18); filter:brightness(1.08); }
-.buyline a svg { width:16px; height:16px; flex:none; }
-.buyline small { font-weight:400; font-size:12px; color:var(--muted); }
-.lead + .buyline a { font-size:15px; padding:10px 18px; }
+.buyline { display:flex; align-items:center; gap:6px; margin-top:8px; font:600 13px/1.4 system-ui, sans-serif;
+           color:var(--muted); white-space:nowrap; overflow:hidden; }
+.buyline svg { width:14px; height:14px; flex:none; color:var(--accent); }
+.buyline .items { overflow:hidden; text-overflow:ellipsis; }
+.buyline a { color:var(--accent); }
+.buyline a:hover { text-decoration:underline; }
+.buyline .sep { margin:0 6px; color:var(--line); }
+.buyline small { font-weight:500; font-size:11px; border:1px solid var(--line); border-radius:4px; padding:0 5px; flex:none; }
 .amz-note { font:13px/1.5 system-ui, sans-serif; color:var(--muted); margin:18px 0 0; }
-.row h3 { font-size:20px; line-height:1.22; margin:6px 0 6px; }
+.row h3 { font-size:18px; line-height:1.3; margin:4px 0 4px; }
 .row p { color:var(--muted); margin:0; font-size:15px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-aside .box { background:var(--soft); border-radius:var(--radius); padding:20px 22px; margin-bottom:22px; }
+aside .box { background:var(--soft); border-radius:var(--radius); padding:20px 22px; margin-bottom:20px; }
 .mw { list-style:none; margin:0; padding:0; counter-reset:mw; }
 .mw li { counter-increment:mw; display:grid; grid-template-columns:34px 1fr; gap:6px; padding:11px 0; border-bottom:1px solid var(--line); }
 .mw li:last-child { border-bottom:0; }
@@ -76,15 +79,24 @@ aside .box { background:var(--soft); border-radius:var(--radius); padding:20px 2
 .chips a { display:inline-block; font-size:13px; font-weight:700; padding:5px 11px; border-radius:999px; margin:0 6px 8px 0;
            background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--accent); }
 
+.pick .pimg { display:block; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:var(--bg); margin:0 0 12px; }
+.pick .pimg img { width:100%; height:100%; object-fit:cover; display:block; }
+.pick b { display:block; font-size:16px; line-height:1.3; }
+.pick p { margin:4px 0 14px; color:var(--muted); font-size:14px; line-height:1.45; }
+.pick .go { display:block; text-align:center; padding:10px 14px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:15px; }
+.pick .go:hover { filter:brightness(1.08); }
+.pick small { display:block; margin-top:10px; font-size:11px; line-height:1.4; color:var(--muted); }
+
 /* Article */
-.art-head { max-width:860px; margin:0 auto; padding:40px 24px 22px; }
+.art-head { max-width:1108px; margin:0 auto; padding:36px 24px 22px; }
+.art-head h1, .art-head .dek { max-width:820px; }
 .art-head h1 { font-size:clamp(30px, 4.4vw, 52px); line-height:1.06; margin:12px 0 14px; }
 .art-head .dek { font-size:20px; line-height:1.5; color:var(--muted); margin:0; }
-.art-photo { max-width:1000px; margin:6px auto 0; padding:0 24px; }
+.art-photo { max-width:1108px; margin:6px auto 0; padding:0 24px; }
 .art-photo .ph { aspect-ratio:16/9; }
 .art-photo figcaption { font-size:12px; color:var(--muted); margin-top:8px; text-align:right; }
 .art-photo figcaption a:hover { text-decoration:underline; }
-.art-grid { display:grid; grid-template-columns:minmax(0, 700px) 300px; gap:56px; justify-content:center; padding-top:30px; }
+.art-grid { display:grid; grid-template-columns:minmax(0, 700px) 300px; gap:60px; max-width:1108px; padding-top:30px; }
 .article { font:19px/1.75 Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
 .article h2 { font:800 26px/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif; margin:2.2rem 0 .6rem; letter-spacing:-.015em; }
 .article h3 { font:700 20px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; margin:1.8rem 0 .5rem; }
@@ -103,7 +115,8 @@ aside .box { background:var(--soft); border-radius:var(--radius); padding:20px 2
 .short iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 .watch .social { margin-top:14px; }
 .shop { background:var(--soft); border-radius:var(--radius); padding:18px 22px; margin:30px 0 0; font:15px/1.6 system-ui, sans-serif; }
-.shop .chip { display:inline-block; margin:8px 8px 0 0; padding:6px 12px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; }
+.shop .chip { display:inline-block; margin:8px 8px 0 0; padding:6px 12px; border-radius:999px; background:var(--bg); border:1px solid var(--line); color:var(--accent); font-weight:700; }
+.shop .chip:hover { border-color:var(--accent); }
 .tags-row { margin:26px 0 0; font:14px system-ui, sans-serif; }
 .related { padding-top:50px; }
 .cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
@@ -113,7 +126,7 @@ aside .box { background:var(--soft); border-radius:var(--radius); padding:20px 2
 .topic-head h1 { font-size:44px; margin:6px 0 0; }
 
 /* Footer */
-footer { background:var(--ink); color:#9aa3b2; margin-top:70px; font-size:14px; }
+footer { background:var(--ink); color:#9aa3b2; margin-top:56px; font-size:14px; }
 footer .wrap { padding:36px 24px 46px; display:flex; flex-wrap:wrap; gap:16px 40px; justify-content:space-between; }
 footer strong { color:#fff; font-size:18px; }
 footer a { color:#c9ced8; }
@@ -127,7 +140,8 @@ footer a { color:#c9ced8; }
   .masthead .btn-yt span { display:none; }
 }
 @media (max-width:560px) {
-  .row { grid-template-columns:120px 1fr; gap:14px; } .row p { display:none; } .row h3 { font-size:17px; }
+  .row { grid-template-columns:112px 1fr; gap:14px; } .row p { display:none; } .row h3 { font-size:16px; }
+  .top { gap:24px; } .lead h2 { font-size:26px; }
   .cards { grid-template-columns:1fr; }
   .dateline span:last-child { display:none; }
 }
@@ -160,4 +174,4 @@ footer a { color:#c9ced8; }
 <li>9to5Mac: <a href="https://9to5mac.com/2026/12/17/accidental-hacker-took-over-govee-devices-could-have-controlled-37m-of-them/" target="_blank" rel="noopener">https://9to5mac.com/2026/12/17/accidental-hacker-took-over-govee-devices-could-have-controlled-37m-of-them/</a></li>
 <li>Privacy Guides: <a href="https://www.privacyguides.org/news/2026/12/17/37-million-govee-smart-products-could-be-taken-over/" target="_blank" rel="noopener">https://www.privacyguides.org/news/2026/12/17/37-million-govee-smart-products-could-be-taken-over/</a></li>
 <li>Gadget Review: <a href="https://www.gadgetreview.com/govee-app-exposed-399000-home-coordinates-fixes-run-to-2027" target="_blank" rel="noopener">https://www.gadgetreview.com/govee-app-exposed-399000-home-coordinates-fixes-run-to-2027</a></li>
-</ul></article><div class="tags-row chips"><a>Govee</a><a>smart home</a><a>security</a><a>privacy</a><a>vulnerability</a><a>IoT</a></div></div><aside class="watch"><div class="t">Watch the short version</div><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/PbhyJ-hBIv0" title="Govee Bug Could Have Let a Stranger Control 37 Million Smart Devices: What Owners Should Do" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="social"><a href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/gadgetistic/" target="_blank" rel="noopener">Instagram</a></div></aside></div><section class="wrap related"><div class="section-title">Related stories</div><div class="cards"><a class="card" href="2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.html"><div class="ph "><img src="images/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.jpg?v=00c6cc80" alt="Smartphone" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">25/12/2026 · 4 min read</span></span></div><h3>Apple's iOS 27.3.1 Closed a No-Tap AirDrop Hole, Researchers Say</h3></a><a class="card" href="2026-12-22-ios-27-3-1-exploited-flaw-patch.html"><div class="ph "><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><defs><linearGradient id="gr1" gradientTransform="rotate(76 .5 .5)"><stop offset="0" stop-color="#3a86ff"/><stop offset="1" stop-color="#8338ec"/></linearGradient><filter id="blurr1"><feGaussianBlur stdDeviation="45"/></filter><pattern id="dotsr1" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" fill-opacity=".16"/></pattern></defs><rect width="800" height="400" fill="url(#gr1)"/><circle cx="62" cy="27" r="132" fill="#3a86ff" opacity=".55" filter="url(#blurr1)"/><circle cx="118" cy="18" r="202" fill="#8338ec" opacity=".55" filter="url(#blurr1)"/><circle cx="257" cy="70" r="120" fill="#ff006e" opacity=".55" filter="url(#blurr1)"/><circle cx="44" cy="177" r="229" fill="#3a86ff" opacity=".55" filter="url(#blurr1)"/><rect width="800" height="400" fill="url(#dotsr1)"/><circle cx="691" cy="116" r="40" fill="none" stroke="#fff" stroke-opacity="0.19333333333333333" stroke-width="1.5"/><circle cx="691" cy="116" r="80" fill="none" stroke="#fff" stroke-opacity="0.16666666666666666" stroke-width="1.5"/><circle cx="691" cy="116" r="120" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.5"/><circle cx="691" cy="116" r="160" fill="none" stroke="#fff" stroke-opacity="0.11333333333333333" stroke-width="1.5"/><circle cx="691" cy="116" r="200" fill="none" stroke="#fff" stroke-opacity="0.08666666666666667" stroke-width="1.5"/><polyline points="0,238 62,155 124,146 186,151 248,213 310,199 372,203 434,248 496,174 558,252 620,194 682,184 744,174 806,254" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">22/12/2026 · 4 min read</span></span></div><h3>Apple's iOS 27.3.1 Patches an iPhone Flaw That May Have Been Used in Targeted Attacks</h3></a><a class="card" href="2026-12-17-homepod-mini-2-siri-ai-arrives.html"><div class="ph "><img src="images/2026-12-17-homepod-mini-2-siri-ai-arrives.jpg" alt="HomePod Mini" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">17/12/2026 · 4 min read</span></span></div><h3>Apple's HomePod mini 2 Finally Gets Siri AI: What Works and What to Check First</h3></a></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Govee Bug Could Have Let a Stranger Control 37 Million Smart Devices: What Owners Should Do", "description": "A researcher says flaws in Govee's cloud could have let anyone take over millions of lights and appliances; Govee says the worst is fixed, with more work due by early 2027.", "datePublished": "2026-12-19T08:00:00+00:00", "dateModified": "2026-12-19T08:00:00+00:00", "mainEntityOfPage": "https://codestrymapps.github.io/gadgetistics/2026-12-19-govee-flaw-37-million-devices.html", "author": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "publisher": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "image": ["https://codestrymapps.github.io/gadgetistics/images/2026-12-19-govee-flaw-37-million-devices.jpg"]}</script><footer><div class="wrap"><div><strong>Gadgetistics</strong><br>The day&#x27;s biggest gadget news, in under a minute.</div><div>Articles are written with the help of AI. Sources are listed under each one.<br>As an Amazon Associate I earn from qualifying purchases.<br><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="feed.xml">RSS</a></div></div></footer></body></html>
+</ul></article><div class="tags-row chips"><a>Govee</a><a>smart home</a><a>security</a><a>privacy</a><a>vulnerability</a><a>IoT</a></div></div><aside class="watch"><div class="t">Watch the short version</div><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/PbhyJ-hBIv0" title="Govee Bug Could Have Let a Stranger Control 37 Million Smart Devices: What Owners Should Do" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="social"><a href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/gadgetistic/" target="_blank" rel="noopener">Instagram</a></div></aside></div><section class="wrap related"><div class="section-title">Related stories</div><div class="cards"><a class="card" href="2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.html"><div class="ph "><img src="images/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.jpg?v=00c6cc80" alt="Smartphone" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">25/12/2026 · 4 min read</span></span></div><h3>Apple's iOS 27.3.1 Closed a No-Tap AirDrop Hole, Researchers Say</h3></a><a class="card" href="2026-12-22-ios-27-3-1-exploited-flaw-patch.html"><div class="ph "><img src="images/2026-12-22-ios-27-3-1-exploited-flaw-patch.jpg" alt="iPhone 17" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">22/12/2026 · 4 min read</span></span></div><h3>Apple's iOS 27.3.1 Patches an iPhone Flaw That May Have Been Used in Targeted Attacks</h3></a><a class="card" href="2026-12-17-homepod-mini-2-siri-ai-arrives.html"><div class="ph "><img src="images/2026-12-17-homepod-mini-2-siri-ai-arrives.jpg" alt="HomePod Mini" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">17/12/2026 · 4 min read</span></span></div><h3>Apple's HomePod mini 2 Finally Gets Siri AI: What Works and What to Check First</h3></a></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Govee Bug Could Have Let a Stranger Control 37 Million Smart Devices: What Owners Should Do", "description": "A researcher says flaws in Govee's cloud could have let anyone take over millions of lights and appliances; Govee says the worst is fixed, with more work due by early 2027.", "datePublished": "2026-12-19T08:00:00+00:00", "dateModified": "2026-12-19T08:00:00+00:00", "mainEntityOfPage": "https://codestrymapps.github.io/gadgetistics/2026-12-19-govee-flaw-37-million-devices.html", "author": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "publisher": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "image": ["https://codestrymapps.github.io/gadgetistics/images/2026-12-19-govee-flaw-37-million-devices.jpg"]}</script><footer><div class="wrap"><div><strong>Gadgetistics</strong><br>The day&#x27;s biggest gadget news, in under a minute.</div><div>Articles are written with the help of AI. Sources are listed under each one.<br>As an Amazon Associate I earn from qualifying purchases.<br><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="feed.xml">RSS</a></div></div></footer></body></html>
