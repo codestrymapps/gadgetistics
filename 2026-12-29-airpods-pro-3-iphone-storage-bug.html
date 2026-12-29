@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AirPods Pro 3 Bug Is Filling Up Some iPhones: How to Check and What Helps · Gadgetistics</title><meta name="description" content="Some iPhones keep unpacking an AirPods Pro 3 firmware update the earbuds already have, and the copies can eat many gigabytes of storage."><link rel="canonical" href="https://codestrymapps.github.io/gadgetistics/2026-12-29-airpods-pro-3-iphone-storage-bug.html"><meta property="og:site_name" content="Gadgetistics"><meta property="og:type" content="article"><meta property="og:url" content="https://codestrymapps.github.io/gadgetistics/2026-12-29-airpods-pro-3-iphone-storage-bug.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://codestrymapps.github.io/gadgetistics/images/2026-12-29-airpods-pro-3-iphone-storage-bug.jpg"><meta name="twitter:image" content="https://codestrymapps.github.io/gadgetistics/images/2026-12-29-airpods-pro-3-iphone-storage-bug.jpg"><meta property="og:title" content="AirPods Pro 3 Bug Is Filling Up Some iPhones: How to Check and What Helps · Gadgetistics"><meta property="og:description" content="Some iPhones keep unpacking an AirPods Pro 3 firmware update the earbuds already have, and the copies can eat many gigabytes of storage."><link rel="alternate" type="application/rss+xml" title="Gadgetistics" href="feed.xml"><link rel="icon" href="data:image/svg+xml,<svg width=%2226%22 height=%2226%22 viewBox=%220 0 26 26%22 aria-hidden=%22true%22><path d=%22M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11%22 fill=%22none%22 stroke=%22%232b7fff%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/></svg>"><style>
+:root { --ink:#0d1117; --fg:#11151c; --muted:#5d6472; --bg:#ffffff; --soft:#f3f5f8; --line:#e4e7ec;
+        --accent:#2b7fff; --accent2:#00b4ff; --radius:14px; }
+@media (prefers-color-scheme: dark) { :root { --fg:#eef1f6; --muted:#9aa3b2; --bg:#0d1117; --soft:#161b23; --line:#262d38; } }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+a { color:inherit; text-decoration:none; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+h1, h2, h3 { letter-spacing:-.02em; }
+
+/* Header */
+.masthead { background:var(--bg); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10;
+            backdrop-filter:saturate(1.4) blur(10px); background:color-mix(in srgb, var(--bg) 88%, transparent); }
+.masthead .wrap { display:flex; align-items:center; gap:28px; height:62px; }
+.brand { display:flex; align-items:center; gap:9px; font-weight:900; font-size:20px; letter-spacing:-.02em; }
+.brand .amp { color:var(--accent); }
+.masthead nav { display:flex; gap:20px; flex:1; overflow-x:auto; scrollbar-width:none; }
+.top > *, .cols > *, .art-grid > *, .seconds > *, .row > * { min-width:0; }
+body { overflow-x:hidden; }
+.masthead nav { min-width:0; }
+.masthead nav a { color:var(--muted); font-size:14px; font-weight:600; white-space:nowrap; }
+.masthead nav a:hover { color:var(--fg); }
+.btn-yt { display:inline-flex; align-items:center; gap:7px; background:var(--accent); color:#fff; font-weight:700;
+          font-size:14px; padding:8px 14px; border-radius:999px; white-space:nowrap; }
+.btn-yt:hover { filter:brightness(1.08); }
+.dateline { display:flex; justify-content:space-between; gap:16px; font-size:13px; color:var(--muted);
+            padding:14px 24px; border-bottom:1px solid var(--line); }
+.dateline strong { color:var(--fg); }
+
+/* Photos: people and scenes fill the box; product cut-outs are shown whole on a soft background */
+.ph { position:relative; overflow:hidden; background:var(--soft); border-radius:var(--radius); }
+.ph img, .ph svg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; display:block; }
+.ph.cut { background:radial-gradient(circle at 50% 45%, #ffffff, #eef1f5 75%); }
+.ph.cut img { object-fit:contain; padding:6%; mix-blend-mode:multiply; }
+@media (prefers-color-scheme: dark) { .ph.cut { background:radial-gradient(circle at 50% 45%, #ffffff, #dfe4ea 80%); } }
+.label { display:inline-flex; gap:8px; align-items:center; font-size:12px; font-weight:800; letter-spacing:.08em;
+         text-transform:uppercase; color:var(--accent); }
+.label .dot { color:var(--muted); font-weight:500; letter-spacing:0; text-transform:none; }
+.section-title { font-size:13px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin:0 0 14px;
+                 padding-bottom:10px; border-bottom:3px solid var(--fg); }
+
+/* Front page */
+.top { display:grid; grid-template-columns:1.7fr 1fr; gap:28px; padding-top:28px; padding-bottom:12px; }
+.lead .ph { aspect-ratio:16/10; }
+.lead h2 { font-size:clamp(28px, 3.4vw, 42px); line-height:1.08; margin:14px 0 8px; }
+.lead p { color:var(--muted); font-size:18px; margin:0; }
+.seconds { display:flex; flex-direction:column; gap:24px; }
+.second .ph { aspect-ratio:16/9; }
+.second h3 { font-size:21px; line-height:1.2; margin:10px 0 0; }
+.lead:hover h2, .second:hover h3, .row:hover h3, .card:hover h3 { color:var(--accent); }
+.cols { display:grid; grid-template-columns:1fr 340px; gap:44px; padding-top:30px; }
+.row { display:grid; grid-template-columns:200px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line); }
+.row .ph { aspect-ratio:4/3; }
+.buyline { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; font:600 14px/1.2 system-ui, sans-serif; }
+.buyline a { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; background:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); transition:transform .15s, box-shadow .15s, filter .15s; }
+.buyline a:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.18); filter:brightness(1.08); }
+.buyline a svg { width:16px; height:16px; flex:none; }
+.buyline small { font-weight:400; font-size:12px; color:var(--muted); }
+.lead + .buyline a { font-size:15px; padding:10px 18px; }
+.amz-note { font:13px/1.5 system-ui, sans-serif; color:var(--muted); margin:18px 0 0; }
+.row h3 { font-size:20px; line-height:1.22; margin:6px 0 6px; }
+.row p { color:var(--muted); margin:0; font-size:15px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+aside .box { background:var(--soft); border-radius:var(--radius); padding:20px 22px; margin-bottom:22px; }
+.mw { list-style:none; margin:0; padding:0; counter-reset:mw; }
+.mw li { counter-increment:mw; display:grid; grid-template-columns:34px 1fr; gap:6px; padding:11px 0; border-bottom:1px solid var(--line); }
+.mw li:last-child { border-bottom:0; }
+.mw li::before { content:counter(mw); font-size:26px; font-weight:900; color:var(--accent); line-height:1; }
+.mw a { font-weight:700; line-height:1.3; font-size:15px; }
+.mw a:hover { color:var(--accent); }
+.mw small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+.follow p { margin:0 0 12px; color:var(--muted); font-size:15px; }
+.social { display:flex; flex-wrap:wrap; gap:8px; }
+.social a { background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:14px; font-weight:700; }
+.social a:hover { border-color:var(--accent); color:var(--accent); }
+.chips a { display:inline-block; font-size:13px; font-weight:700; padding:5px 11px; border-radius:999px; margin:0 6px 8px 0;
+           background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--accent); }
+
+/* Article */
+.art-head { max-width:860px; margin:0 auto; padding:40px 24px 22px; }
+.art-head h1 { font-size:clamp(30px, 4.4vw, 52px); line-height:1.06; margin:12px 0 14px; }
+.art-head .dek { font-size:20px; line-height:1.5; color:var(--muted); margin:0; }
+.art-photo { max-width:1000px; margin:6px auto 0; padding:0 24px; }
+.art-photo .ph { aspect-ratio:16/9; }
+.art-photo figcaption { font-size:12px; color:var(--muted); margin-top:8px; text-align:right; }
+.art-photo figcaption a:hover { text-decoration:underline; }
+.art-grid { display:grid; grid-template-columns:minmax(0, 700px) 300px; gap:56px; justify-content:center; padding-top:30px; }
+.article { font:19px/1.75 Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+.article h2 { font:800 26px/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif; margin:2.2rem 0 .6rem; letter-spacing:-.015em; }
+.article h3 { font:700 20px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; margin:1.8rem 0 .5rem; }
+.article a { color:var(--accent); }
+.article blockquote { margin:1.6rem 0; padding:.2rem 0 .2rem 1.2rem; border-left:4px solid var(--accent); font-style:italic; color:var(--muted); }
+.keys { font:16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; background:var(--soft); border-radius:var(--radius);
+        padding:20px 24px; margin:0 0 18px; border-left:5px solid var(--accent); }
+.keys strong.t, .care strong.t { display:block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
+.keys ul { margin:0; padding-left:1.1rem; } .keys li { margin:.3rem 0; }
+.care { font:16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; border:2px solid var(--accent); border-radius:var(--radius);
+        padding:16px 22px; margin:0 0 30px; }
+.care strong.t { color:var(--accent); }
+.watch { position:sticky; top:84px; align-self:start; }
+.watch .t { font-size:12px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
+.short { position:relative; aspect-ratio:9/16; border-radius:var(--radius); overflow:hidden; background:#000; }
+.short iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.watch .social { margin-top:14px; }
+.shop { background:var(--soft); border-radius:var(--radius); padding:18px 22px; margin:30px 0 0; font:15px/1.6 system-ui, sans-serif; }
+.shop .chip { display:inline-block; margin:8px 8px 0 0; padding:6px 12px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; }
+.tags-row { margin:26px 0 0; font:14px system-ui, sans-serif; }
+.related { padding-top:50px; }
+.cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+.card .ph { aspect-ratio:16/10; }
+.card h3 { font-size:18px; line-height:1.25; margin:10px 0 0; }
+.topic-head { padding:36px 24px 6px; }
+.topic-head h1 { font-size:44px; margin:6px 0 0; }
+
+/* Footer */
+footer { background:var(--ink); color:#9aa3b2; margin-top:70px; font-size:14px; }
+footer .wrap { padding:36px 24px 46px; display:flex; flex-wrap:wrap; gap:16px 40px; justify-content:space-between; }
+footer strong { color:#fff; font-size:18px; }
+footer a { color:#c9ced8; }
+.about { max-width:720px; margin:0 auto; padding:40px 24px; font-size:18px; }
+.about h1 { font-size:40px; margin:0 0 1rem; }
+
+@media (max-width:900px) {
+  .top, .cols, .art-grid { grid-template-columns:1fr; }
+  .watch { position:static; max-width:320px; }
+  .cards { grid-template-columns:1fr 1fr; }
+  .masthead .btn-yt span { display:none; }
+}
+@media (max-width:560px) {
+  .row { grid-template-columns:120px 1fr; gap:14px; } .row p { display:none; } .row h3 { font-size:17px; }
+  .cards { grid-template-columns:1fr; }
+  .dateline span:last-child { display:none; }
+}
+</style></head><body><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11" fill="none" stroke="#2b7fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="amp">Gadgetistics</span></a><nav><a href="index.html">Latest</a><a href="topic-apple.html">Apple</a><a href="topic-samsung.html">Samsung</a><a href="topic-google.html">Google</a></nav><a class="btn-yt" href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h11A2.5 2.5 0 0 1 16 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 9.5Z" fill="#fff"/><path d="M6.4 3.4 10.6 6 6.4 8.6Z" fill="currentColor"/></svg><span>Watch</span></a></div></header><header class="art-head"><a class="label" href="topic-apple.html">Apple</a> <span class="label"><span class="dot">29/12/2026 · 4 min read</span></span><h1>AirPods Pro 3 Bug Is Filling Up Some iPhones: How to Check and What Helps</h1><p class="dek">Some iPhones keep unpacking an AirPods Pro 3 firmware update the earbuds already have, and the copies can eat many gigabytes of storage.</p></header><figure class="art-photo"><div class="ph "><img src="images/2026-12-29-airpods-pro-3-iphone-storage-bug.jpg" alt="AirPods Pro" loading="lazy"></div><figcaption><a href="https://commons.wikimedia.org/wiki/File:AirPods_Pro_3_with_case.jpg" target="_blank" rel="noopener">Photo: Auggie G / Wikimedia Commons, CC BY 3.0</a></figcaption></figure><div class="wrap art-grid"><div><article class="article"><div class="keys"><strong class="t">Key points</strong><ul><li>Some iPhones repeatedly unpack AirPods Pro 3 firmware 9B47, even though the earbuds already have it.</li><li>Each copy is about 18MB, and some users report System Data above 130GB.</li><li>Forgetting the AirPods stops new copies for now. Apple has not announced a fix.</li></ul></div><div class="care"><strong class="t">Should you care?</strong>Yes, if you pair AirPods Pro 3 with an iPhone: check System Data under iPhone Storage, and watch whether it keeps growing.</div><p>If your iPhone is running out of room and you own AirPods Pro 3, the earbuds may be part of the reason. A bug is causing some iPhones to stockpile copies of an AirPods firmware update that is already installed, according to <a href="https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/" target="_blank" rel="noopener">MacRumors</a> and several other outlets. The files hide inside System Data, the part of iPhone storage that owners can see but cannot clean out by hand.</p>
+<p>Not every owner is affected. Where it does happen, though, the numbers can get large.</p>
+<h2>What is going wrong</h2>
+<p>The update in question is firmware 9B47. Apple's own <a href="https://support.apple.com/en-us/106340" target="_blank" rel="noopener">firmware support page</a> lists it as the latest version for AirPods Pro 3.</p>
+<p>As MacRumors describes it, a faulty entry in Apple's firmware catalog makes the iPhone think there is a new update. It downloads and unpacks the file, the AirPods reject it because they already have that version, and the cycle starts again. Each copy takes up about 18MB, and the phone removes old ones only slowly.</p>
+<p>The problem was raised on <a href="https://developer.apple.com/forums/thread/865782" target="_blank" rel="noopener">Apple's Developer Forums</a> around December 20 by a developer posting as StevenChang. The developer's finding is that the catalog entry for the AirPods Pro 3 earbuds gives a major version number of 91. <a href="https://www.notebookcheck.net/AirPods-Pro-3-bug-can-fill-iPhone-storage-with-hundreds-of-copies-of-the-same-18-MB-update.1490888.0.html" target="_blank" rel="noopener">Notebookcheck</a> reports that it should read as version 9.1.47, and that the error was still in the file on December 29.</p>
+<p><a href="https://apple.gadgethacks.com/news/airpods-pro-3-iphone-storage-bug-explained-causes-and-fix/" target="_blank" rel="noopener">Gadget Hacks</a> is more cautious. It calls the version mismatch the strongest available explanation, but not one Apple has confirmed.</p>
+<h2>How big it can get</h2>
+<p>The developer reported roughly 120GB to 137GB of System Data after four weeks on one iPhone. A second iPhone in the same developer's tests showed only about 8GB, according to Notebookcheck. MacRumors says some users report System Data above 130GB.</p>
+<p>The pile can grow faster than the phone clears it. In one stretch of 37 hours on the iOS 27.4 beta, the developer counted 468 copies added and 116 removed. At 18MB each, Notebookcheck puts the net growth at about 6.3GB.</p>
+<p>Another forum user reported 45.58GB of System Data on a 128GB iPhone 16 Plus a few days after pairing the earbuds, with 12.81GB of that in the folder holding the update files.</p>
+<p>A large System Data figure on its own does not prove the earbuds are to blame. That category holds many things, and Gadget Hacks notes a case of an iPhone with more than 20GB of it that had never been paired with AirPods Pro 3. What points to this bug is storage that keeps climbing while the earbuds are connected.</p>
+<h2>Who is affected</h2>
+<p>Reports involve iPhones on iOS 27.3.1 and the iOS 27.4 beta, and forum users also describe it on iOS 27.2. One forum poster says a MacBook Air was affected as well. The developer reproduced the problem after wiping a phone and setting it up without a backup, which suggests a fresh install does not help.</p>
+<p>Some owners see nothing unusual, and it is not yet clear why.</p>
+<h2>How to check</h2>
+<ol>
+<li>Open <strong>Settings</strong>, then <strong>General</strong>, then <strong>iPhone Storage</strong>.</li>
+<li>Find <strong>System Data</strong> and note the number. It can take a moment to load.</li>
+<li>Connect your AirPods Pro 3 and use them for a while.</li>
+<li>Check again. A small change is normal; steady growth of hundreds of megabytes or more is worth acting on.</li>
+</ol>
+<h2>What you can do for now</h2>
+<p>The most useful step reported so far is to make the iPhone forget the earbuds. Go to <strong>Settings</strong>, then <strong>Bluetooth</strong>, tap the info button next to your AirPods and choose <strong>Forget This Device</strong>. MacRumors says this stops the problem from getting worse and may free up storage.</p>
+<p>It is a pause, not a repair. Pairing the AirPods again restarts the cycle, and old files can take several days to clear, according to Notebookcheck. Switching Bluetooth off entirely also stops new copies, but only while it stays off.</p>
+<p>Erasing the iPhone is not worth the trouble. It may clear the old files, but the copies come back.</p>
+<h2>What Apple has said</h2>
+<p>Apple has not announced a fix, and none of the reports we read includes a company statement about the bug. The forum thread had no reply from Apple staff when we checked it.</p>
+<h2>What to watch next</h2>
+<p>Because the likely fault sits in a catalog on Apple's servers, a correction there might not require an iPhone update, though that is our reading rather than anything Apple has said. Also unclear is whether the leftover files would be cleared automatically afterward. Watch for a change from Apple, an updated AirPods firmware, or a note in the next iOS release. Until then, anyone short on space should check System Data before deleting photos or apps to make room.</p>
+<h2>Sources</h2>
+<ul>
+<li>MacRumors: <a href="https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/" target="_blank" rel="noopener">https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/</a></li>
+<li>Notebookcheck: <a href="https://www.notebookcheck.net/AirPods-Pro-3-bug-can-fill-iPhone-storage-with-hundreds-of-copies-of-the-same-18-MB-update.1490888.0.html" target="_blank" rel="noopener">https://www.notebookcheck.net/AirPods-Pro-3-bug-can-fill-iPhone-storage-with-hundreds-of-copies-of-the-same-18-MB-update.1490888.0.html</a></li>
+<li>Gadget Hacks: <a href="https://apple.gadgethacks.com/news/airpods-pro-3-iphone-storage-bug-explained-causes-and-fix/" target="_blank" rel="noopener">https://apple.gadgethacks.com/news/airpods-pro-3-iphone-storage-bug-explained-causes-and-fix/</a></li>
+<li>Beebom: <a href="https://gadgets.beebom.com/news/airpods-pro-3-iphone-storage-bug" target="_blank" rel="noopener">https://gadgets.beebom.com/news/airpods-pro-3-iphone-storage-bug</a></li>
+<li>Apple Developer Forums: <a href="https://developer.apple.com/forums/thread/865782" target="_blank" rel="noopener">https://developer.apple.com/forums/thread/865782</a></li>
+<li>Apple Support: <a href="https://support.apple.com/en-us/106340" target="_blank" rel="noopener">https://support.apple.com/en-us/106340</a></li>
+</ul></article><div class="shop"><strong>Where to buy</strong><br><a class="chip" href="https://www.amazon.com/s?k=Apple+AirPods+Pro+3&amp;tag=gadgetistics-20" target="_blank" rel="sponsored nofollow noopener">Apple AirPods Pro 3 on Amazon</a><br><small>As an Amazon Associate I earn from qualifying purchases.</small></div><div class="tags-row chips"><a href="topic-apple.html">Apple</a><a>AirPods Pro 3</a><a>iPhone</a><a>storage</a><a>firmware</a><a>bug</a></div></div></div><section class="wrap related"><div class="section-title">Related stories</div><div class="cards"><a class="card" href="2026-12-25-iphone-20-pro-quad-curved-glass-leak.html"><div class="ph "><img src="images/2026-12-25-iphone-20-pro-quad-curved-glass-leak.jpg?v=55644f69" alt="IPhone 18 Pro" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">25/12/2026 · 4 min read</span></span></div><h3>iPhone 20 Pro Glass Leak Shows Curves on All Four Edges</h3></a><a class="card" href="2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.html"><div class="ph "><img src="images/2026-12-25-airdrop-no-tap-flaw-ios-27-3-1.jpg?v=00c6cc80" alt="Smartphone" loading="lazy"></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">25/12/2026 · 4 min read</span></span></div><h3>Apple's iOS 27.3.1 Closed a No-Tap AirDrop Hole, Researchers Say</h3></a><a class="card" href="2026-12-22-ios-27-3-1-exploited-flaw-patch.html"><div class="ph "><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><defs><linearGradient id="gr2" gradientTransform="rotate(76 .5 .5)"><stop offset="0" stop-color="#3a86ff"/><stop offset="1" stop-color="#8338ec"/></linearGradient><filter id="blurr2"><feGaussianBlur stdDeviation="45"/></filter><pattern id="dotsr2" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" fill-opacity=".16"/></pattern></defs><rect width="800" height="400" fill="url(#gr2)"/><circle cx="62" cy="27" r="132" fill="#3a86ff" opacity=".55" filter="url(#blurr2)"/><circle cx="118" cy="18" r="202" fill="#8338ec" opacity=".55" filter="url(#blurr2)"/><circle cx="257" cy="70" r="120" fill="#ff006e" opacity=".55" filter="url(#blurr2)"/><circle cx="44" cy="177" r="229" fill="#3a86ff" opacity=".55" filter="url(#blurr2)"/><rect width="800" height="400" fill="url(#dotsr2)"/><circle cx="691" cy="116" r="40" fill="none" stroke="#fff" stroke-opacity="0.19333333333333333" stroke-width="1.5"/><circle cx="691" cy="116" r="80" fill="none" stroke="#fff" stroke-opacity="0.16666666666666666" stroke-width="1.5"/><circle cx="691" cy="116" r="120" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.5"/><circle cx="691" cy="116" r="160" fill="none" stroke="#fff" stroke-opacity="0.11333333333333333" stroke-width="1.5"/><circle cx="691" cy="116" r="200" fill="none" stroke="#fff" stroke-opacity="0.08666666666666667" stroke-width="1.5"/><polyline points="0,238 62,155 124,146 186,151 248,213 310,199 372,203 434,248 496,174 558,252 620,194 682,184 744,174 806,254" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div style="margin-top:10px"><span class="label">Apple <span class="dot">22/12/2026 · 4 min read</span></span></div><h3>Apple's iOS 27.3.1 Patches an iPhone Flaw That May Have Been Used in Targeted Attacks</h3></a></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AirPods Pro 3 Bug Is Filling Up Some iPhones: How to Check and What Helps", "description": "Some iPhones keep unpacking an AirPods Pro 3 firmware update the earbuds already have, and the copies can eat many gigabytes of storage.", "datePublished": "2026-12-29T08:00:00+00:00", "dateModified": "2026-12-29T08:00:00+00:00", "mainEntityOfPage": "https://codestrymapps.github.io/gadgetistics/2026-12-29-airpods-pro-3-iphone-storage-bug.html", "author": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "publisher": {"@type": "Organization", "name": "Gadgetistics", "url": "https://codestrymapps.github.io/gadgetistics"}, "image": ["https://codestrymapps.github.io/gadgetistics/images/2026-12-29-airpods-pro-3-iphone-storage-bug.jpg"]}</script><footer><div class="wrap"><div><strong>Gadgetistics</strong><br>The day&#x27;s biggest gadget news, in under a minute.</div><div>Articles are written with the help of AI. Sources are listed under each one.<br>As an Amazon Associate I earn from qualifying purchases.<br><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="feed.xml">RSS</a></div></div></footer></body></html>
