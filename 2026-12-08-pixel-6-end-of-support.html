@@ -151,7 +151,52 @@ footer a { color:#c9ced8; }
   .cards { grid-template-columns:1fr; }
   .dateline span:last-child { display:none; }
 }
-</style></head><body><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11" fill="none" stroke="#2b7fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="amp">Gadgetistics</span></a><nav><a href="index.html">Latest</a><a href="topic-apple.html">Apple</a><a href="topic-samsung.html">Samsung</a><a href="topic-google.html">Google</a><a href="picks.html">Gadget picks</a></nav><a class="btn-yt" href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h11A2.5 2.5 0 0 1 16 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 9.5Z" fill="#fff"/><path d="M6.4 3.4 10.6 6 6.4 8.6Z" fill="currentColor"/></svg><span>Watch</span></a></div></header><header class="art-head"><a class="label" href="topic-google.html">Google</a> <span class="label"><span class="dot">08/12/2026 · 4 min read</span></span><h1>Google Officially Ends Updates for the Pixel 6 and Pixel 6 Pro After Five Years</h1><p class="dek">Google's support page now lists the Pixel 6 and Pixel 6 Pro among phones that no longer get Android or security updates, leaving them on Android 17 QPR1 a little over five years after launch.</p></header><figure class="art-photo"><div class="ph "><img src="images/2026-12-08-pixel-6-end-of-support.jpg?v=c301f789" alt="Pixel 6 Pro" loading="lazy"></div><figcaption><a href="https://commons.wikimedia.org/wiki/File:Google_Pixel_6_Pro_with_accessory_box.jpg" target="_blank" rel="noopener">Photo: Miyako Fujimiya / Wikimedia Commons, CC0</a></figcaption></figure><div class="wrap art-grid"><div><article class="article"><p>The Pixel 6 and Pixel 6 Pro are now officially unsupported. Google has moved both phones into the list of Pixel models that, in its words, "no longer receive Android version updates and security updates," according to Droid-Life, which spotted the change on Google's support page on December 7. 9to5Google confirmed the change the same day.</p>
+
+.btn-shop { display:inline-flex; align-items:center; background:var(--accent); color:#fff; font-weight:700; font-size:14px;
+            padding:9px 16px; border-radius:999px; white-space:nowrap; }
+.btn-shop:hover { filter:brightness(1.08); }
+.shop-head { display:flex; justify-content:space-between; align-items:end; gap:20px; padding-top:26px; padding-bottom:16px; }
+.shop-head h1, .guides h2 { font-size:30px; line-height:1.15; margin:0; }
+.shop-head p { margin:5px 0 0; color:var(--muted); font-size:16px; }
+.shop-head .all { color:var(--accent); font-weight:700; font-size:15px; white-space:nowrap; }
+.shop-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
+.item { display:flex; flex-direction:column; min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+        transition:box-shadow .15s, transform .15s; }
+.item:hover { box-shadow:0 8px 26px rgba(13,17,23,.10); transform:translateY(-2px); }
+.item .pic { display:block; aspect-ratio:1; background:var(--soft); }
+.item .pic img { width:100%; height:100%; object-fit:cover; display:block; }
+.item .pic { position:relative; } .item { scroll-margin-top:80px; }
+.item .when { position:absolute; left:10px; top:10px; background:rgba(13,17,23,.78); color:#fff; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; }
+.picks-page { row-gap:24px; padding:18px 0 20px; }
+.item .in { display:flex; flex-direction:column; flex:1; padding:14px 16px 14px; }
+.item b { font-size:16px; line-height:1.3; }
+.item p { margin:6px 0 14px; color:var(--muted); font-size:14px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+.go-az { display:block; text-align:center; background:var(--accent); color:#fff; font-weight:700; font-size:15px; border-radius:10px; padding:11px 12px; }
+.item .go-az { margin-top:auto; }
+.go-az:hover { filter:brightness(1.08); }
+.item small { display:block; margin-top:9px; color:var(--muted); font-size:11px; line-height:1.35; }
+.how { margin-top:18px; padding:14px 18px; background:var(--soft); border-radius:var(--radius); font-size:14px; line-height:1.55; color:var(--muted); }
+.how b { color:var(--fg); }
+.guides, .news-head { padding-top:40px; }
+.guides .cards { margin-top:16px; }
+.news-head .section-title { margin-bottom:0; }
+.in-story { display:flex; align-items:center; justify-content:space-between; gap:14px 20px; flex-wrap:wrap; font:16px/1.45 system-ui, sans-serif;
+            border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; margin:0 0 14px; }
+.in-story div { flex:1 1 240px; } .in-story span { display:block; font-size:12px; font-weight:700; color:var(--muted); }
+.article .in-story a.go-az { color:#fff; padding:10px 18px; }
+/* Every card in a row shares the same lines, so names, texts, buttons and credits always line up */
+@supports (grid-template-rows:subgrid) {
+  .item { display:grid; grid-template-rows:subgrid; grid-row:span 5; row-gap:0; }
+  .item .in { display:grid; grid-template-rows:subgrid; grid-row:span 4; row-gap:0; }
+  .item .go-az { align-self:start; }
+}
+@media (max-width:900px) { .shop-row { grid-template-columns:1fr 1fr; } .masthead .btn-shop { padding:8px 13px; } }
+@media (max-width:560px) {
+  .shop-row { gap:12px; } .item .in { padding:11px 12px; } .item b { font-size:15px; }
+  .shop-head { padding-top:18px; } .shop-head h1 { font-size:25px; } .shop-head .all { display:none; }
+  .go-az { font-size:14px; padding:10px 6px; } .masthead .brand { font-size:17px; } .masthead .wrap { gap:14px; }
+}
+</style></head><body><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11" fill="none" stroke="#2b7fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="amp">Gadgetistics</span></a><nav><a href="index.html">Latest</a><a href="topic-apple.html">Apple</a><a href="topic-samsung.html">Samsung</a><a href="topic-google.html">Google</a><a href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener">Videos</a></nav><a class="btn-shop" href="picks.html">Shop picks</a></div></header><header class="art-head"><a class="label" href="topic-google.html">Google</a> <span class="label"><span class="dot">08/12/2026 · 4 min read</span></span><h1>Google Officially Ends Updates for the Pixel 6 and Pixel 6 Pro After Five Years</h1><p class="dek">Google's support page now lists the Pixel 6 and Pixel 6 Pro among phones that no longer get Android or security updates, leaving them on Android 17 QPR1 a little over five years after launch.</p></header><figure class="art-photo"><div class="ph "><img src="images/2026-12-08-pixel-6-end-of-support.jpg?v=c301f789" alt="Pixel 6 Pro" loading="lazy"></div><figcaption><a href="https://commons.wikimedia.org/wiki/File:Google_Pixel_6_Pro_with_accessory_box.jpg" target="_blank" rel="noopener">Photo: Miyako Fujimiya / Wikimedia Commons, CC0</a></figcaption></figure><div class="wrap art-grid"><div><article class="article"><p>The Pixel 6 and Pixel 6 Pro are now officially unsupported. Google has moved both phones into the list of Pixel models that, in its words, "no longer receive Android version updates and security updates," according to Droid-Life, which spotted the change on Google's support page on December 7. 9to5Google confirmed the change the same day.</p>
 <p>That matters for anyone still using one. Google once called them its fastest-selling Pixel phones, and five years is a long life for an Android phone. But a phone that no longer gets security patches gets riskier with every month that passes. Any new security hole found from now on will stay open on these two models.</p>
 <h2>How we got here</h2>
 <p>Google announced the Pixel 6 and Pixel 6 Pro on October 19, 2021, priced from $599 and $899 in the US. They were the first phones built around Google's own Tensor chip, and they shipped with Android 12.</p>

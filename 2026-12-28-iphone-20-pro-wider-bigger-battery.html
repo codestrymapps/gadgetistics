@@ -151,7 +151,52 @@ footer a { color:#c9ced8; }
   .cards { grid-template-columns:1fr; }
   .dateline span:last-child { display:none; }
 }
-</style></head><body><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11" fill="none" stroke="#2b7fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="amp">Gadgetistics</span></a><nav><a href="index.html">Latest</a><a href="topic-apple.html">Apple</a><a href="topic-samsung.html">Samsung</a><a href="topic-google.html">Google</a><a href="picks.html">Gadget picks</a></nav><a class="btn-yt" href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h11A2.5 2.5 0 0 1 16 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 9.5Z" fill="#fff"/><path d="M6.4 3.4 10.6 6 6.4 8.6Z" fill="currentColor"/></svg><span>Watch</span></a></div></header><header class="art-head"><a class="label" href="topic-apple.html">Apple</a> <span class="label"><span class="dot">28/12/2026 · 4 min read</span></span><h1>iPhone 20 Pro Could Get Wider to Fit a Bigger Battery, Leaker Says</h1><p class="dek">A Chinese leaker says Apple's 2027 Pro iPhones will be slightly wider with larger batteries, but has given no new measurements.</p></header><figure class="art-photo"><div class="ph "><img src="images/2026-12-28-iphone-20-pro-wider-bigger-battery.jpg?v=0f0b7397" alt="iPhone 18 Pro" loading="lazy"></div><figcaption><a href="https://commons.wikimedia.org/wiki/File:Apple_iPhone_18_Pro_%26_Apple_iPhone_17_Pro_(2026-11-13).jpg" target="_blank" rel="noopener">Photo: Olgierd Rudak / Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure><div class="wrap art-grid"><div><article class="article"><div class="keys"><strong class="t">Key points</strong><ul><li>A leaker says the iPhone 20 Pro and Pro Max will be slightly wider, with bigger batteries.</li><li>No new width or battery capacity figures were given, and Apple has confirmed nothing.</li><li>The Pro models are expected in September 2027.</li></ul></div><div class="care"><strong class="t">Should you care?</strong>Only if battery life or a comfortable grip will decide your next upgrade: this is an early, unconfirmed rumour, so don't delay a phone you need now.</div><p>Apple's next Pro iPhones may trade a little slimness in the hand for more battery. A Chinese leaker known as Fixed Focus Digital says the iPhone 20 Pro and iPhone 20 Pro Max will be slightly wider than today's models and will carry larger batteries. The claim, posted on Weibo on December 27 and picked up by MacRumors and others, is a rumour. Apple has not confirmed it.</p>
+
+.btn-shop { display:inline-flex; align-items:center; background:var(--accent); color:#fff; font-weight:700; font-size:14px;
+            padding:9px 16px; border-radius:999px; white-space:nowrap; }
+.btn-shop:hover { filter:brightness(1.08); }
+.shop-head { display:flex; justify-content:space-between; align-items:end; gap:20px; padding-top:26px; padding-bottom:16px; }
+.shop-head h1, .guides h2 { font-size:30px; line-height:1.15; margin:0; }
+.shop-head p { margin:5px 0 0; color:var(--muted); font-size:16px; }
+.shop-head .all { color:var(--accent); font-weight:700; font-size:15px; white-space:nowrap; }
+.shop-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
+.item { display:flex; flex-direction:column; min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+        transition:box-shadow .15s, transform .15s; }
+.item:hover { box-shadow:0 8px 26px rgba(13,17,23,.10); transform:translateY(-2px); }
+.item .pic { display:block; aspect-ratio:1; background:var(--soft); }
+.item .pic img { width:100%; height:100%; object-fit:cover; display:block; }
+.item .pic { position:relative; } .item { scroll-margin-top:80px; }
+.item .when { position:absolute; left:10px; top:10px; background:rgba(13,17,23,.78); color:#fff; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; }
+.picks-page { row-gap:24px; padding:18px 0 20px; }
+.item .in { display:flex; flex-direction:column; flex:1; padding:14px 16px 14px; }
+.item b { font-size:16px; line-height:1.3; }
+.item p { margin:6px 0 14px; color:var(--muted); font-size:14px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+.go-az { display:block; text-align:center; background:var(--accent); color:#fff; font-weight:700; font-size:15px; border-radius:10px; padding:11px 12px; }
+.item .go-az { margin-top:auto; }
+.go-az:hover { filter:brightness(1.08); }
+.item small { display:block; margin-top:9px; color:var(--muted); font-size:11px; line-height:1.35; }
+.how { margin-top:18px; padding:14px 18px; background:var(--soft); border-radius:var(--radius); font-size:14px; line-height:1.55; color:var(--muted); }
+.how b { color:var(--fg); }
+.guides, .news-head { padding-top:40px; }
+.guides .cards { margin-top:16px; }
+.news-head .section-title { margin-bottom:0; }
+.in-story { display:flex; align-items:center; justify-content:space-between; gap:14px 20px; flex-wrap:wrap; font:16px/1.45 system-ui, sans-serif;
+            border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; margin:0 0 14px; }
+.in-story div { flex:1 1 240px; } .in-story span { display:block; font-size:12px; font-weight:700; color:var(--muted); }
+.article .in-story a.go-az { color:#fff; padding:10px 18px; }
+/* Every card in a row shares the same lines, so names, texts, buttons and credits always line up */
+@supports (grid-template-rows:subgrid) {
+  .item { display:grid; grid-template-rows:subgrid; grid-row:span 5; row-gap:0; }
+  .item .in { display:grid; grid-template-rows:subgrid; grid-row:span 4; row-gap:0; }
+  .item .go-az { align-self:start; }
+}
+@media (max-width:900px) { .shop-row { grid-template-columns:1fr 1fr; } .masthead .btn-shop { padding:8px 13px; } }
+@media (max-width:560px) {
+  .shop-row { gap:12px; } .item .in { padding:11px 12px; } .item b { font-size:15px; }
+  .shop-head { padding-top:18px; } .shop-head h1 { font-size:25px; } .shop-head .all { display:none; }
+  .go-az { font-size:14px; padding:10px 6px; } .masthead .brand { font-size:17px; } .masthead .wrap { gap:14px; }
+}
+</style></head><body><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 7.5v11L13 24 2 18.5v-11ZM2 7.5 13 13l11-5.5M13 13v11" fill="none" stroke="#2b7fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="amp">Gadgetistics</span></a><nav><a href="index.html">Latest</a><a href="topic-apple.html">Apple</a><a href="topic-samsung.html">Samsung</a><a href="topic-google.html">Google</a><a href="https://www.youtube.com/@Gadgetistics" target="_blank" rel="noopener">Videos</a></nav><a class="btn-shop" href="picks.html">Shop picks</a></div></header><header class="art-head"><a class="label" href="topic-apple.html">Apple</a> <span class="label"><span class="dot">28/12/2026 · 4 min read</span></span><h1>iPhone 20 Pro Could Get Wider to Fit a Bigger Battery, Leaker Says</h1><p class="dek">A Chinese leaker says Apple's 2027 Pro iPhones will be slightly wider with larger batteries, but has given no new measurements.</p></header><figure class="art-photo"><div class="ph "><img src="images/2026-12-28-iphone-20-pro-wider-bigger-battery.jpg?v=0f0b7397" alt="iPhone 18 Pro" loading="lazy"></div><figcaption><a href="https://commons.wikimedia.org/wiki/File:Apple_iPhone_18_Pro_%26_Apple_iPhone_17_Pro_(2026-11-13).jpg" target="_blank" rel="noopener">Photo: Olgierd Rudak / Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure><div class="wrap art-grid"><div><article class="article"><div class="keys"><strong class="t">Key points</strong><ul><li>A leaker says the iPhone 20 Pro and Pro Max will be slightly wider, with bigger batteries.</li><li>No new width or battery capacity figures were given, and Apple has confirmed nothing.</li><li>The Pro models are expected in September 2027.</li></ul></div><div class="care"><strong class="t">Should you care?</strong>Only if battery life or a comfortable grip will decide your next upgrade: this is an early, unconfirmed rumour, so don't delay a phone you need now.</div><div class="in-story"><div><span>In this story · Ad</span><b>Apple iPhone 18 Pro</b></div><a class="go-az" href="https://www.amazon.com/s?k=Apple+iPhone+18+Pro&amp;tag=gadgetistics-20" target="_blank" rel="sponsored nofollow noopener">See price on Amazon</a></div><div class="in-story"><div><span>In this story · Ad</span><b>Apple iPhone 18 Pro Max</b></div><a class="go-az" href="https://www.amazon.com/s?k=Apple+iPhone+18+Pro+Max&amp;tag=gadgetistics-20" target="_blank" rel="sponsored nofollow noopener">See price on Amazon</a></div><p>Apple's next Pro iPhones may trade a little slimness in the hand for more battery. A Chinese leaker known as Fixed Focus Digital says the iPhone 20 Pro and iPhone 20 Pro Max will be slightly wider than today's models and will carry larger batteries. The claim, posted on Weibo on December 27 and picked up by MacRumors and others, is a rumour. Apple has not confirmed it.</p>
 <h2>What the leak says</h2>
 <p>The post makes two points: both Pro models get wider, and both get bigger batteries. According to iGeeksBlog, the leaker gave no new width, capacity, weight or thickness figures. So there is no way yet to say whether "slightly wider" means a fraction of a millimetre or something you would notice the first time you pick it up.</p>
 <p>The post refers to the phones by the codes V73 and V74. Bloomberg's Mark Gurman has used the same codes, according to iGeeksBlog and MacNews. That helps identify which phones are meant, but it does not prove the new claim.</p>
